@@ -1,0 +1,10 @@
+{
+  "name": "HastyDEV",
+  "short_name": "HastyDEV",
+  "description": "Desafios reais de MEIs e ONGs para devs.",
+  "start_url": "/inicio",
+  "display": "standalone",
+  "background_color": "#F7F6FC",
+  "theme_color": "#5B2EE5",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

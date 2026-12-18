@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#5B2EE5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#110C22" media="(prefers-color-scheme: dark)" />
+    <title>HastyDEV: desafios reais para quem está começando</title>
+    <meta name="description" content="MEIs e ONGs publicam desafios reais. Devs enviam soluções, ganham XP, prêmios e um portfólio de verdade." />
+    <meta property="og:title" content="HastyDEV" />
+    <meta property="og:description" content="Desafios reais de MEIs e ONGs para devs montarem portfólio, ganharem XP e prêmios." />
+    <meta property="og:type" content="website" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("hd-theme");
+          var dark = t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

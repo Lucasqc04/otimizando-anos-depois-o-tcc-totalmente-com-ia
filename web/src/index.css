@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "@fontsource-variable/unbounded";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/instrument-sans/wght-italic.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  HastyDEV — tokens
+  Tinta violeta (#1A1433) em vez de preto, violeta para ações, amarelo Hasty só para recompensas/XP,
+  laranja para urgência de prazo e verde para vitória.
+*/
+:root {
+  --bg: #f7f6fc;
+  --surface: #ffffff;
+  --surface-2: #f0eef8;
+  --surface-3: #e8e4f5;
+  --line: #e3dff0;
+  --line-strong: #cfc8e6;
+  --ink: #1a1433;
+  --ink-2: #4a4466;
+  --ink-3: #736d8f;
+  --primary: #5b2ee5;
+  --primary-hover: #4a20cc;
+  --primary-ink: #ffffff;
+  --primary-soft: #ece6ff;
+  --reward: #ffd21f;
+  --reward-deep: #8a6a00;
+  --reward-soft: #fff6cc;
+  --ember: #e4540f;
+  --ember-soft: #ffeadf;
+  --mint: #0b8f62;
+  --mint-soft: #dcf5ea;
+  --danger: #d0213f;
+  --danger-soft: #ffe4e9;
+  --shadow-color: 252 45% 30%;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #110c22;
+  --surface: #191331;
+  --surface-2: #211a3e;
+  --surface-3: #2a2249;
+  --line: #2f2752;
+  --line-strong: #43396e;
+  --ink: #f3f0ff;
+  --ink-2: #c6bfe2;
+  --ink-3: #958eb4;
+  --primary: #a07cff;
+  --primary-hover: #b596ff;
+  --primary-ink: #14092f;
+  --primary-soft: #2c2158;
+  --reward: #ffd21f;
+  --reward-deep: #ffd21f;
+  --reward-soft: #3a3214;
+  --ember: #ff8a4c;
+  --ember-soft: #3d2317;
+  --mint: #3dd6a0;
+  --mint-soft: #12372b;
+  --danger: #ff5c7a;
+  --danger-soft: #3d1621;
+  --shadow-color: 252 60% 3%;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-reward: var(--reward);
+  --color-reward-deep: var(--reward-deep);
+  --color-reward-soft: var(--reward-soft);
+  --color-ember: var(--ember);
+  --color-ember-soft: var(--ember-soft);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded Variable", "Instrument Sans Variable", ui-sans-serif, sans-serif;
+
+  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 4px 16px -4px hsl(var(--shadow-color) / 0.1);
+  --shadow-lift: 0 2px 4px hsl(var(--shadow-color) / 0.06), 0 18px 40px -12px hsl(var(--shadow-color) / 0.25);
+
+  --animate-pop: pop 360ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  --animate-rise: rise 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    font-size: 16px;
+    line-height: 1.55;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--reward);
+    color: #1a1433;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input, textarea, select, button {
+    font: inherit;
+  }
+  [type="search"]::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Títulos em Unbounded: largos, com tracking negativo nas escalas grandes */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  .numeral {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /*
+    O bilhete do desafio: o canhoto com a recompensa é separado do corpo por uma linha
+    picotada com dois recortes semicirculares, como um ticket.
+  */
+  .ticket {
+    --notch: 11px;
+    --stub: 132px;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+  .ticket-perforation {
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    right: var(--stub);
+    width: 0;
+    border-left: 2px dashed var(--line-strong);
+  }
+  @media (max-width: 520px) {
+    .ticket {
+      --stub: 104px;
+    }
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .prose-hasty {
+    @apply text-ink-2;
+    line-height: 1.7;
+  }
+  .prose-hasty h3 {
+    @apply mt-7 mb-2 text-lg font-semibold text-ink;
+  }
+  .prose-hasty p + p {
+    @apply mt-3;
+  }
+  .prose-hasty ul {
+    @apply my-3 space-y-1.5 pl-1;
+  }
+  .prose-hasty li {
+    @apply relative pl-6;
+  }
+  .prose-hasty li::before {
+    content: "";
+    @apply absolute top-[0.7em] left-1 size-2 rounded-sm bg-primary/70;
+  }
+  .prose-hasty strong {
+    @apply font-semibold text-ink;
+  }
+  .prose-hasty code {
+    @apply rounded bg-surface-2 px-1.5 py-0.5 text-[0.9em];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
