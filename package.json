@@ -1,0 +1,20 @@
+{
+  "name": "hastydev",
+  "private": true,
+  "version": "2.0.0",
+  "description": "HastyDEV reimaginado: desafios reais de pequenos negócios e ONGs para devs em início de carreira.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "setup": "npm --prefix backend install && npm --prefix web install",
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm --prefix backend run dev",
+    "dev:web": "npm --prefix web run dev",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix backend test",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix web run typecheck",
+    "build": "npm --prefix backend run build && npm --prefix web run build"
+  }
+}
