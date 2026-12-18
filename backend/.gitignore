@@ -1,4 +1,6 @@
 node_modules
+dist
+data
+uploads
 .env
-dist/
-logs
+*.log
